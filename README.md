@@ -4,7 +4,7 @@
 
 **Live demo:** https://saas-support-rag.onrender.com · [API docs](https://saas-support-rag.onrender.com/docs) · [Retrieval eval](https://saas-support-rag.onrender.com/eval)
 
-> Free-tier Render services sleep when idle, so the first request can take ~30–50 s to wake up.
+> **Note:** This service is hosted on Render and spins down when idle. A new request wakes up the resource, so please wait ~30–50 seconds for the first response.
 
 A help centre assistant for a fictional B2B SaaS product (**FlowDesk**). It answers customer questions
 **only from knowledge-base articles** and cites them (e.g. `[kb-007]`). If nothing relevant is found, it says so
@@ -22,7 +22,7 @@ instead of making something up.
 - **Built-in evaluation.** `GET /eval` reports top-1 and top-3 retrieval accuracy on a labelled question set.
   The test suite fails if top-1 accuracy drops below 85%.
 - **Observability.** Every response carries an `X-Process-Time-Ms` header.
-- **Delivery:** pytest suite, GitHub Actions CI (tests + Docker build), Dockerfile, and a one-click `render.yaml`.
+- **Delivery:** pytest suite, GitHub Actions CI (tests + Docker build), and Dockerfile.
 
 ## API
 
@@ -55,12 +55,6 @@ Or with Docker:
 ```bash
 docker build -t saas-support-rag . && docker run -p 8000:8000 saas-support-rag
 ```
-
-## Deploy (Render free tier)
-
-1. Sign in to [Render](https://render.com) with GitHub, then choose **New → Blueprint** and pick this repo.
-2. Render reads `render.yaml`, installs dependencies and starts `uvicorn`.
-3. Optional: add `GEMINI_API_KEY` under **Environment** to turn on LLM answers.
 
 ## Design notes
 
